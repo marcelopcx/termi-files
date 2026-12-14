@@ -109,6 +109,8 @@ impl PanelDir {
 
 pub struct App {
     pub salir: bool,
+    pub salir_sin_cd: bool,
+    pub dir_salida_override: Option<PathBuf>,
     pub modo: Modo,
     pub foco: PanelFoco,
     pub config: ConfigUsuario,
@@ -159,6 +161,8 @@ impl App {
 
         let mut app = Self {
             salir: false,
+            salir_sin_cd: false,
+            dir_salida_override: None,
             modo: Modo::Normal,
             foco: PanelFoco::Principal,
             config,
@@ -393,6 +397,27 @@ impl App {
 
         match k.code {
             KeyCode::Char('q') => self.salir = true,
+            KeyCode::Char('Q') => {
+                self.salir_sin_cd = true;
+                self.salir = true;
+            }
+            KeyCode::Char('g') => {
+                let destino = match self.foco {
+                    PanelFoco::Lugares => self
+                        .lugares
+                        .get(self.sel_lugar)
+                        .map(|l| l.ruta.clone()),
+                    PanelFoco::Principal | PanelFoco::Secundario => self
+                        .panel_activo()
+                        .actual()
+                        .filter(|e| e.es_dir)
+                        .map(|e| e.ruta.clone()),
+                    PanelFoco::Previa => None,
+                }
+                .unwrap_or_else(|| self.dir_actual().to_path_buf());
+                self.dir_salida_override = Some(destino);
+                self.salir = true;
+            }
             KeyCode::Tab => {
                 if self.config.doble_panel {
                     self.panel_activo_es_der = !self.panel_activo_es_der;

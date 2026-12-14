@@ -142,7 +142,13 @@ fn main() -> io::Result<()> {
     }
 
     if let Some(cf) = cwd_file {
-        let _ = fs::write(cf, app.dir_actual().to_string_lossy().as_bytes());
+        if !app.salir_sin_cd {
+            let destino = app
+                .dir_salida_override
+                .as_deref()
+                .unwrap_or_else(|| app.dir_actual());
+            let _ = fs::write(cf, destino.to_string_lossy().as_bytes());
+        }
     }
 
     disable_raw_mode()?;

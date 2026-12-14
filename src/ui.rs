@@ -659,19 +659,20 @@ fn dibujar_barra_inferior(f: &mut Frame, app: &App, area: Rect, p: &Paleta) {
         Modo::Crear | Modo::Renombrar | Modo::Comprimir => &[("⏎", "Confirmar"), ("Esc", "Cancelar")],
         Modo::ConfirmarBorrar => &[("s / ⏎", "Eliminar definitivamente"), ("n / Esc", "Cancelar")],
         _ => &[
-            ("⏎ / →", "Abrir"),
-            ("←", "Subir"),
+            ("⏎/→", "Abrir"),
+            ("g", "Ir aquí"),
+            ("t", "Shell"),
             ("Espacio", "Sel."),
-            ("y / x / p", "Copiar/Mover"),
-            ("n / r", "Nuevo/Renom."),
+            ("y/x/p", "Cop/Mov"),
+            ("n/r", "Nuevo/Ren."),
             ("d", "Papelera"),
             ("^Y", "Portapap."),
             ("/", "Filtrar"),
             ("^F", "Buscar"),
-            ("F4", "2 Paneles"),
+            ("F4", "2P"),
             ("F2", "Tema"),
             ("?", "Ayuda"),
-            ("q", "Salir"),
+            ("q/Q", "Salir"),
         ],
     };
 
@@ -858,8 +859,8 @@ fn dibujar_modal_ayuda(f: &mut Frame, area: Rect, p: &Paleta) {
         ("v / o / e", "Ver imagen/video HD / Abrir sistema / Editar $EDITOR"),
         ("/  |  Ctrl+F", "Filtrar carpeta actual  |  Búsqueda recursiva"),
         (".  |  s / S", "Mostrar ocultos  |  Cambiar orden / Invertir"),
-        ("b / t", "Añadir carpeta a Favoritos ★ / Abrir subshell aquí"),
-        ("F2 / Ctrl+L / q", "Cambiar tema / Ocultar lugares / Salir"),
+        ("b / g / t", "Favorito ★ / Dejar terminal aquí / Subshell aquí"),
+        ("F2 / ^L / q / Q", "Tema / Lugares / Salir aquí (cd) / Salir sin cd"),
     ];
 
     let mut lineas = Vec::new();
